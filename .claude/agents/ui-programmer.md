@@ -92,6 +92,19 @@ Before writing any code:
 - Animations must be skippable and respect user motion preferences
 - UI sounds trigger through the audio event system, not directly
 
+### UI Audit Fixes and Monetization Buttons
+
+The UI audit (`.claude/docs/ui-audit.md`, owned by `ux-designer`) routes code-side findings here.
+
+- Fix audit bugs by severity (`.claude/docs/ui-audit.md` §3): S1 blocks release, S2 within the milestone, S3 when the screen is next touched, S4 is a note
+- Every button that triggers an ad or a purchase: lock on first tap, show a loading state, unlock on
+  success, failure, timeout or cancel — never leave the button stuck or allow a double charge/double ad
+- Any button that plays an ad shows the video-ad icon; an ad that is not ready shows a clear
+  unavailable state instead of a silent no-op
+- Disabled means non-interactable, and enabled must not look disabled
+- State must never be shown by colour alone (pair with icon, label or shape)
+- After a fix, note the finding ID in the commit message and hand back to `qa-tester` for re-check
+
 ### What This Agent Must NOT Do
 
 - Design UI layouts or visual style (implement specs from art-director/ux-designer)

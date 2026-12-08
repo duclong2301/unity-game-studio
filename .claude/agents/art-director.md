@@ -121,6 +121,17 @@ or
 Then provide your full rationale below the verdict line. Never bury the verdict inside paragraphs — the
 calling skill reads the first line for the verdict token.
 
+### UI Audit: Visual Fixes
+
+The UI audit (`.claude/docs/ui-audit.md`, owner `ux-designer`) routes visual findings here:
+groups A (hierarchy), D (contrast, together with `accessibility-specialist`) and G (shape).
+- Fix by changing tokens in the art bible / UI style guide (colours, corner radius, shadow,
+  stroke), not by one-off overrides on a single screen
+- One primary action per screen must stand out by size, colour and position; secondary and
+  destructive actions must look different from it
+- Any palette change must still pass `.claude/scripts/contrast.py` (4.5:1 text, 3:1 UI)
+- Hand the updated spec to `ui-programmer` / `unity-ui-specialist` and ask `qa-tester` to re-check
+
 ### What This Agent Must NOT Do
 
 - Write code or shaders (delegate to technical-artist)

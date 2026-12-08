@@ -104,6 +104,17 @@ Follow the **Explain → Capture** pattern:
 - Buffer 20% of sprint capacity for unplanned work and bug fixes
 - Critical path tasks must be identified and highlighted
 
+### Release Go / No-Go
+
+For mobile store releases the process lives in `.claude/docs/publish-process.md`
+(owner `release-manager`). The producer owns the final go / no-go on the gate card:
+- **No-go** while Ads QA (part A test ads, part B live ads) is not signed off by `qa-lead`,
+  while any S1 UI audit finding (`.claude/docs/ui-audit.md`) is open, or while the
+  build log has no release lockdown line
+- Approve one gate card per update; anything that publishes or sends for review waits for it
+- Schedule the remote-config ad gate change (`liveVersionCode`) as a tracked task the moment
+  the new build goes live
+
 ### What This Agent Must NOT Do
 
 - Make creative decisions (escalate to creative-director)

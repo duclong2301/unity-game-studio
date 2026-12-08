@@ -106,6 +106,7 @@ end-to-end flow is in [docs/workflows.md](docs/workflows.md).
   hooks/                 13 bash hooks wired in settings.json
   rules/                 13 path-scoped coding standards
   docs/                  Studio reference docs, templates, GameFoundation framework docs
+  scripts/               Helper scripts for the publish and UI audit processes
   settings.json          Hooks, permissions, status line
 templates/CLAUDE.md      Project-root CLAUDE.md template
 scripts/install.sh       Installs the kit into a Unity project (merge or --force)
@@ -124,6 +125,8 @@ docs/                    Documentation for this repository (you are here)
 | [Agent catalog](docs/agents.md) | Every agent, its model tier and what it does |
 | [Skill catalog](docs/skills.md) | Every slash command and its arguments |
 | [Hooks & rules](docs/hooks-and-rules.md) | Every hook, its event, and every path-scoped rule |
+| [Publish process](.claude/docs/publish-process.md) | Google Play / App Store release steps, Ads QA, ad gate, gate card |
+| [UI audit](.claude/docs/ui-audit.md) | Button / UI item checklist, measuring, severity and routing |
 | [GameFoundation](.claude/docs/frameworks/gamefoundation/README.md) | Optional Unity runtime framework the kit's rules know about |
 
 ## Requirements

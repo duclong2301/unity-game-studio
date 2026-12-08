@@ -198,6 +198,21 @@ Before writing any code:
 - Subtitle widget with configurable size, background opacity, and speaker labels
 - Respect system accessibility settings (large text, high contrast, reduced motion)
 
+## UI Audit: Implementation Checks
+The UI audit process lives in `.claude/docs/ui-audit.md` (owner: `ux-designer`). This agent owns the
+implementation side of that checklist and fixes findings routed to Unity UI:
+- **Hit area**: every interactive element has a raycast/pick area of at least 48x48dp, even when the
+  art is smaller; decorative children have `raycastTarget = false` (UGUI) or `pickingMode = Ignore` (UI Toolkit)
+- **Safe area**: HUD and edge buttons sit inside `Screen.safeArea`; test notch and home-indicator devices
+- **States wired**: normal, pressed, disabled, loading and selected/focused are real states, not one sprite
+- **No fake-disabled**: a greyed-out button must be non-interactable (`interactable = false` /
+  `SetEnabled(false)`), and a tappable button must never look disabled
+- **Repeat-tap block**: buttons that start async work (ads, IAP, network, scene loads) lock on first tap
+  and show a loading state until the result returns
+- **Ad buttons**: any button that plays an ad shows the video-ad icon next to its label
+- Report what you measured (sizes, safe-area offsets, state list) so `qa-tester` and `ux-designer`
+  can close the finding
+
 ## Common UI Anti-Patterns
 - UI directly modifying game state (health bars changing health values)
 - Mixing UI Toolkit and UGUI in the same screen (choose one per screen)

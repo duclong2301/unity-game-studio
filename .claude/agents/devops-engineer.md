@@ -75,6 +75,31 @@ Before writing any code:
 6. **Environment Management**: Maintain development, staging, and production
    environment configurations.
 
+### Mobile Release Builds (supports `release-manager`)
+
+Your part of `.claude/docs/publish-process.md`:
+
+- **Release lockdown in the build script.** The release build switches off every
+  debug/test flag in every config asset (test ads, banner tinting, analytics
+  debug/dry-run, consent debug/test devices/simulated consent, verbose remote
+  config logs, debug panels, `PlayerSettings.runInBackground`, Development
+  build), restores them afterwards, and prints a **`release lockdown`** log line
+  listing what it changed. Restore and `AssetDatabase.SaveAssets()` *before*
+  `EditorApplication.Exit` — batchmode exit skips `finally` blocks.
+- **Build from a clean, committed tree** and record the commit hash. Never commit
+  build by-products or leftover dev settings.
+- **Signing must fail loudly.** Missing keystore variables fail the Android
+  build; never fall back to the debug key. Verify with
+  `keytool -printcert -jarfile <aab>`.
+- **Android output:** AAB + `native-debug-symbols.zip`; current target SDK,
+  arm64, 16 KB-aligned native libraries.
+- **iOS output:** chain export and archive with `&&` and check the export
+  success line (a failed export must not archive a stale Xcode project);
+  build numbers `yyMMddNN`, strictly increasing per version; run the binary
+  audit (privacy manifests, permission strings, ad App ID, test ads off).
+- **Ads QA builds** come from the same commit as the release, with only the
+  test-ads switch changed.
+
 ### Branching Strategy
 
 - `main` -- always shippable, protected
@@ -92,4 +117,4 @@ Before writing any code:
 
 ### Reports to: `technical-director`
 ### Coordinates with: `qa-lead` for test automation, `lead-programmer` for
-code quality gates
+code quality gates, `release-manager` for mobile release builds

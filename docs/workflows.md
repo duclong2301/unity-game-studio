@@ -96,6 +96,13 @@ document and story the change affects.
 Longer-running checks: `/soak-test` (stability over time), `/regression-suite`,
 `/smoke-check` (quick build sanity), `/test-flakiness`.
 
+**UI audit.** Before a screen ships, `ux-designer` runs the per-item UI audit in
+[`.claude/docs/ui-audit.md`](../.claude/docs/ui-audit.md): hierarchy, states, touch
+size and spacing, contrast, labels, icon + text, shape, placement and safe interaction.
+`qa-tester` measures hit areas and contrast (`python3 .claude/scripts/contrast.py`),
+failures are graded S1-S4 and routed to `ui-programmer` / `unity-ui-specialist`,
+`art-director` or `accessibility-specialist`. Open S1 findings block release.
+
 ### 7. Release
 
 | Step | Skill |
@@ -104,6 +111,20 @@ Longer-running checks: `/soak-test` (stability over time), `/regression-suite`,
 | Patch notes / changelog | `/patch-notes`, `/changelog` |
 | **Launch checklist** | `/launch-checklist` |
 | After launch | `/day-one-patch`, `/hotfix`, `/team-live-ops` |
+
+**Mobile store publish.** For Google Play and the App Store, `release-manager`
+follows [`.claude/docs/publish-process.md`](../.claude/docs/publish-process.md):
+
+1. Pre-flight — version bump, release lockdown line in the build log, clean tree,
+   legal links (`bash .claude/scripts/legal-links-check.sh <project>`).
+2. Ads QA — part A (test ads in every placement) and part B (real ads on the live
+   version number), signed off by `qa-lead`.
+3. Remote-config ad gate — `isRelease` and `liveVersionCode` stay on the build that is
+   live now; raise them only once the new build is live.
+4. Store draft — Android production release or iOS TestFlight → submission, using the
+   studio defaults table.
+5. Gate card — one approval per update; nothing is sent for review or rolled out without it.
+6. Release record in `production/release/<version>.md` and the changelog.
 
 ## Team skills
 

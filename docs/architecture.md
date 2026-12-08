@@ -151,7 +151,16 @@ Full list: [hooks-and-rules.md](hooks-and-rules.md#path-scoped-rules).
 | `workflow-catalog.yaml` | Machine-readable phase/step catalog used by `/help` |
 | `skills-reference.md`, `rules-reference.md`, `hooks-reference.md`, `quick-start.md` | Upstream reference guides |
 | `templates/` | 30+ document templates: GDD, ADR, art bible, UX spec, sprint plan, release checklist, post-mortem... |
+| `publish-process.md` | Mobile store publish: studio defaults, pre-flight, Ads QA, Android and iOS steps, gate card, release record |
+| `ui-audit.md` | Per-item UI audit checklist (groups A-I), measuring method, severity S1-S4, routing |
 | `frameworks/gamefoundation/` | Architecture docs for the GameFoundation Unity framework (below) |
+
+Helper scripts used by these processes live in `.claude/scripts/`:
+
+| Script | Purpose |
+|---|---|
+| `contrast.py` | WCAG contrast ratio for two hex colours; exit 0 if it passes 4.5:1 |
+| `legal-links-check.sh` | Checks that privacy-policy / terms links exist in the project (and optionally match the store listing) |
 
 ## 6. Project state lives in files
 

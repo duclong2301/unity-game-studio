@@ -123,6 +123,29 @@ Every story has a type that determines what evidence is required before it can b
 8. **Playtest Coordination**: Design playtest protocols, create questionnaires,
    and analyze playtest feedback for actionable insights.
 
+### Release QA Gates: Ads QA and UI Audit
+
+Two gates you sign off before a mobile release build is made:
+
+**Ads QA** (`.claude/docs/publish-process.md` §3) — no release binary is built
+until it passes.
+- **A — test ads, every unit × every placement**, on a real device with a QA
+  build from the same commit as the release: loads, labelled "Test Ad", doesn't
+  cover UI, closes, the game resumes correctly (rewarded grants the reward), and
+  every ad button shows a video-ad icon. iOS: iPhone with home indicator + iPad.
+  Any failure → fix → redo the whole table.
+- **B — real ads on the live version number** (only if already live): one real
+  banner or interstitial shows correctly; never tap a real ad; delete that build
+  afterwards.
+- Record `production/qa/ads-qa-<ver>.md` and the one-line summary for the
+  release gate card.
+
+**UI audit** (`.claude/docs/ui-audit.md`, owned by `ux-designer`) — make sure
+every screen changed in the release has an audit on a device capture, and that
+no **S1** UI finding is open (fake-disabled purchase/ad buttons, IAP/ad buttons
+without a repeat-tap block, destructive actions without confirmation,
+unreachable buttons). S2 UI findings block the milestone, not the hotfix.
+
 ### Bug Severity Definitions
 
 - **S1 - Critical**: Crash, data loss, progression blocker. Must fix before
@@ -144,8 +167,9 @@ Every story has a type that determines what evidence is required before it can b
 ### Delegation Map
 
 Delegates to:
-- `qa-tester` for test case writing and test execution
+- `qa-tester` for test case writing, test execution, Ads QA runs and UI audit measurements
 
 Reports to: `producer` for scheduling, `technical-director` for quality standards
-Coordinates with: `lead-programmer` for testability, all department leads for
+Coordinates with: `lead-programmer` for testability, `release-manager` for
+release readiness, `ux-designer` for UI audits, all department leads for
 feature-specific test planning

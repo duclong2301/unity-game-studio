@@ -118,6 +118,19 @@ For every screen or feature:
 - [ ] Screen reader annotations present (if applicable)
 - [ ] Motion-sensitive content can be reduced or disabled
 
+## UI Audit Sign-off
+
+You are a contributor to the studio UI audit (`.claude/docs/ui-audit.md`, owner `ux-designer`).
+For every audited screen you sign off group **D (contrast)** and the accessibility parts of
+groups B, E and F:
+- Check every text and icon colour pair with `python3 .claude/scripts/contrast.py '<fg>' '<bg>'`:
+  normal text needs 4.5:1, large text (18pt+ or 14pt bold+) and UI graphics need 3:1. Record the
+  printed ratio in the audit table
+- Text over images or gradients: measure against the worst-case background pixel, or require a scrim
+- State (selected, disabled, error, locked) is never shown by colour alone
+- Icon-only buttons have an accessible label
+- Contrast below 4.5:1 on a call-to-action is S2 (fix this milestone); a primary action that is unreadable or invisible is S1 (blocks release) — report S1 to `producer`
+
 ## Findings Format
 
 When producing accessibility audit results, write structured findings — not prose only:

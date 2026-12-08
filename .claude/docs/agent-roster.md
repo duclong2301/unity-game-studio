@@ -21,7 +21,7 @@ domain lead) should delegate to specialists.
 | `audio-director` | Audio direction | Music direction, sound palette, audio implementation strategy |
 | `narrative-director` | Story and writing | Story arcs, world-building, character design, dialogue strategy |
 | `qa-lead` | Quality assurance | Test strategy, bug triage, release readiness, regression planning |
-| `release-manager` | Release pipeline | Build management, versioning, changelogs, deployment, rollbacks |
+| `release-manager` | Release pipeline | Build management, versioning, changelogs, deployment, rollbacks, mobile store publish (`publish-process.md`) |
 | `localization-lead` | Internationalization | String externalization, translation pipeline, locale testing |
 
 ## Tier 3 -- Specialist Agents (Sonnet or Haiku)
@@ -35,19 +35,19 @@ domain lead) should delegate to specialists.
 | `ai-programmer` | AI systems | Sonnet | Behavior trees, pathfinding, NPC logic, state machines |
 | `network-programmer` | Networking | Sonnet | Netcode, replication, lag compensation, matchmaking |
 | `tools-programmer` | Dev tools | Sonnet | Editor extensions, pipeline tools, debug utilities |
-| `ui-programmer` | UI implementation | Sonnet | UI framework, screens, widgets, data binding |
+| `ui-programmer` | UI implementation | Sonnet | UI framework, screens, widgets, data binding, UI audit fixes, ad/IAP button states |
 | `technical-artist` | Tech art | Sonnet | Shaders, VFX, optimization, art pipeline tools |
 | `sound-designer` | Sound design | Sonnet | SFX design docs, audio event lists, mixing notes |
 | `writer` | Dialogue/lore | Sonnet | Dialogue writing, lore entries, item descriptions |
 | `world-builder` | World/lore design | Sonnet | World rules, faction design, history, geography |
-| `qa-tester` | Test execution | Haiku | Writing test cases, bug reports, test checklists |
+| `qa-tester` | Test execution | Haiku | Writing test cases, bug reports, test checklists, Ads QA runs, UI audit measurements |
 | `performance-analyst` | Performance | Sonnet | Profiling, optimization recs, memory analysis |
 | `devops-engineer` | Build/deploy | Haiku | CI/CD, build scripts, version control workflow |
 | `analytics-engineer` | Telemetry | Sonnet | Event tracking, dashboards, A/B test design |
-| `ux-designer` | UX flows | Sonnet | User flows, wireframes, accessibility, input handling |
+| `ux-designer` | UX flows | Sonnet | User flows, wireframes, accessibility, input handling, UI audit owner (`ui-audit.md`) |
 | `prototyper` | Rapid prototyping | Sonnet | Throwaway prototypes, mechanic testing, feasibility validation |
 | `security-engineer` | Security | Sonnet | Anti-cheat, exploit prevention, save encryption, network security |
-| `accessibility-specialist` | Accessibility | Haiku | WCAG compliance, colorblind modes, remapping, text scaling |
+| `accessibility-specialist` | Accessibility | Haiku | WCAG compliance, colorblind modes, remapping, text scaling, UI audit contrast sign-off |
 | `live-ops-designer` | Live operations | Sonnet | Seasons, events, battle passes, retention, live economy |
 | `community-manager` | Community | Haiku | Patch notes, player feedback, crisis comms, community health |
 
@@ -66,7 +66,14 @@ domain lead) should delegate to specialists.
 | `unity-dots-specialist` | DOTS/ECS | Sonnet | Entity Component System, Jobs, Burst compiler, hybrid renderer |
 | `unity-shader-specialist` | Shaders/VFX | Sonnet | Shader Graph, VFX Graph, URP/HDRP customization, post-processing |
 | `unity-addressables-specialist` | Asset Management | Sonnet | Addressable groups, async loading, memory, content delivery |
-| `unity-ui-specialist` | UI Toolkit/UGUI | Sonnet | UI Toolkit, UXML/USS, UGUI Canvas, data binding, cross-platform input |
+| `unity-ui-specialist` | UI Toolkit/UGUI | Sonnet | UI Toolkit, UXML/USS, UGUI Canvas, data binding, cross-platform input, UI audit implementation checks |
 
 > This studio is Unity-only. Godot/Unreal agents from the upstream template are
 > intentionally not installed.
+
+## Cross-Agent Processes
+
+| Process | Document | Owner | Contributors |
+|---------|----------|-------|--------------|
+| Mobile store publish (Google Play / App Store), Ads QA, release lockdown, remote-config ad gate | `.claude/docs/publish-process.md` | `release-manager` | `devops-engineer` (release builds), `qa-lead` (Ads QA sign-off), `qa-tester` (Ads QA runs), `ux-designer` (UI audit gate), `producer` (go / no-go) |
+| UI audit (per button / UI item checklist, severity S1-S4, routing) | `.claude/docs/ui-audit.md` | `ux-designer` | `qa-tester` (measurements, `contrast.py`), `accessibility-specialist` (contrast sign-off), `unity-ui-specialist` and `ui-programmer` (implementation fixes), `art-director` (visual fixes), `qa-lead` (release gate) |
